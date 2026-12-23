@@ -13,6 +13,41 @@ import (
 )
 
 // Resource for managing OAuth providers in DataRobot. This resource allows you to create, read, update, and delete OAuth provider configurations.
+//
+// ## Example Usage
+//
+// <!--Start PulumiCodeChooser -->
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/datarobot-community/pulumi-datarobot/sdk/go/datarobot"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := datarobot.NewAppOauth(ctx, "example", &datarobot.AppOauthArgs{
+//				Name:         pulumi.String("An example OAuth app"),
+//				Type:         pulumi.String("box"),
+//				ClientId:     pulumi.String("example-client-id"),
+//				ClientSecret: pulumi.String("example-client-secret"),
+//				Scopes: pulumi.StringArray{
+//					pulumi.String("root_readonly"),
+//					pulumi.String("manage_webhook"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+// <!--End PulumiCodeChooser -->
 type AppOauth struct {
 	pulumi.CustomResourceState
 
@@ -24,6 +59,8 @@ type AppOauth struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Organization ID associated with the OAuth provider.
 	OrgId pulumi.StringOutput `pulumi:"orgId"`
+	// OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+	Scopes pulumi.StringArrayOutput `pulumi:"scopes"`
 	// Secure config ID for the OAuth provider.
 	SecureConfigId pulumi.StringOutput `pulumi:"secureConfigId"`
 	// Status of the OAuth provider.
@@ -90,6 +127,8 @@ type appOauthState struct {
 	Name *string `pulumi:"name"`
 	// Organization ID associated with the OAuth provider.
 	OrgId *string `pulumi:"orgId"`
+	// OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+	Scopes []string `pulumi:"scopes"`
 	// Secure config ID for the OAuth provider.
 	SecureConfigId *string `pulumi:"secureConfigId"`
 	// Status of the OAuth provider.
@@ -107,6 +146,8 @@ type AppOauthState struct {
 	Name pulumi.StringPtrInput
 	// Organization ID associated with the OAuth provider.
 	OrgId pulumi.StringPtrInput
+	// OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+	Scopes pulumi.StringArrayInput
 	// Secure config ID for the OAuth provider.
 	SecureConfigId pulumi.StringPtrInput
 	// Status of the OAuth provider.
@@ -126,6 +167,8 @@ type appOauthArgs struct {
 	ClientSecret string `pulumi:"clientSecret"`
 	// Name of the OAuth provider.
 	Name *string `pulumi:"name"`
+	// OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+	Scopes []string `pulumi:"scopes"`
 	// Type of the OAuth provider, e.g., 'google', 'box', etc.
 	Type string `pulumi:"type"`
 }
@@ -138,6 +181,8 @@ type AppOauthArgs struct {
 	ClientSecret pulumi.StringInput
 	// Name of the OAuth provider.
 	Name pulumi.StringPtrInput
+	// OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+	Scopes pulumi.StringArrayInput
 	// Type of the OAuth provider, e.g., 'google', 'box', etc.
 	Type pulumi.StringInput
 }
@@ -247,6 +292,11 @@ func (o AppOauthOutput) Name() pulumi.StringOutput {
 // Organization ID associated with the OAuth provider.
 func (o AppOauthOutput) OrgId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AppOauth) pulumi.StringOutput { return v.OrgId }).(pulumi.StringOutput)
+}
+
+// OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+func (o AppOauthOutput) Scopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppOauth) pulumi.StringArrayOutput { return v.Scopes }).(pulumi.StringArrayOutput)
 }
 
 // Secure config ID for the OAuth provider.

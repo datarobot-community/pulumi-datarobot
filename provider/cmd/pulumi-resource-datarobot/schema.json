@@ -4416,7 +4416,7 @@
       }
     },
     "datarobot:index/appOauth:AppOauth": {
-      "description": "Resource for managing OAuth providers in DataRobot. This resource allows you to create, read, update, and delete OAuth provider configurations.\n",
+      "description": "Resource for managing OAuth providers in DataRobot. This resource allows you to create, read, update, and delete OAuth provider configurations.\n\n## Example Usage\n\n<!--Start PulumiCodeChooser -->\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as datarobot from \"@datarobot/pulumi-datarobot\";\n\nconst example = new datarobot.AppOauth(\"example\", {\n    name: \"An example OAuth app\",\n    type: \"box\",\n    clientId: \"example-client-id\",\n    clientSecret: \"example-client-secret\",\n    scopes: [\n        \"root_readonly\",\n        \"manage_webhook\",\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_datarobot as datarobot\n\nexample = datarobot.AppOauth(\"example\",\n    name=\"An example OAuth app\",\n    type=\"box\",\n    client_id=\"example-client-id\",\n    client_secret=\"example-client-secret\",\n    scopes=[\n        \"root_readonly\",\n        \"manage_webhook\",\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Datarobot = DataRobotPulumi.Datarobot;\n\nreturn await Deployment.RunAsync(() => \n{\n    var example = new Datarobot.AppOauth(\"example\", new()\n    {\n        Name = \"An example OAuth app\",\n        Type = \"box\",\n        ClientId = \"example-client-id\",\n        ClientSecret = \"example-client-secret\",\n        Scopes = new[]\n        {\n            \"root_readonly\",\n            \"manage_webhook\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/datarobot-community/pulumi-datarobot/sdk/go/datarobot\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := datarobot.NewAppOauth(ctx, \"example\", &datarobot.AppOauthArgs{\n\t\t\tName:         pulumi.String(\"An example OAuth app\"),\n\t\t\tType:         pulumi.String(\"box\"),\n\t\t\tClientId:     pulumi.String(\"example-client-id\"),\n\t\t\tClientSecret: pulumi.String(\"example-client-secret\"),\n\t\t\tScopes: pulumi.StringArray{\n\t\t\t\tpulumi.String(\"root_readonly\"),\n\t\t\t\tpulumi.String(\"manage_webhook\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```hcl\npulumi {\n  required_providers {\n    datarobot = {\n      source = \"pulumi/datarobot\"\n    }\n  }\n}\n\nresource \"datarobot_appoauth\" \"example\" {\n  name          = \"An example OAuth app\"\n  type          = \"box\"\n  client_id     = \"example-client-id\"\n  client_secret = \"example-client-secret\"\n  scopes        = [\"root_readonly\", \"manage_webhook\"]\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.datarobot.AppOauth;\nimport com.pulumi.datarobot.AppOauthArgs;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new AppOauth(\"example\", AppOauthArgs.builder()\n            .name(\"An example OAuth app\")\n            .type(\"box\")\n            .clientId(\"example-client-id\")\n            .clientSecret(\"example-client-secret\")\n            .scopes(            \n                \"root_readonly\",\n                \"manage_webhook\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: datarobot:AppOauth\n    properties:\n      name: An example OAuth app\n      type: box\n      clientId: example-client-id\n      clientSecret: example-client-secret\n      scopes:\n        - root_readonly\n        - manage_webhook\n```\n<!--End PulumiCodeChooser -->\n",
       "properties": {
         "clientId": {
           "type": "string",
@@ -4435,6 +4435,13 @@
         "orgId": {
           "type": "string",
           "description": "Organization ID associated with the OAuth provider.\n"
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.\n"
         },
         "secureConfigId": {
           "type": "string",
@@ -4473,6 +4480,13 @@
           "type": "string",
           "description": "Name of the OAuth provider.\n"
         },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.\n"
+        },
         "type": {
           "type": "string",
           "description": "Type of the OAuth provider, e.g., 'google', 'box', etc.\n"
@@ -4503,6 +4517,13 @@
           "orgId": {
             "type": "string",
             "description": "Organization ID associated with the OAuth provider.\n"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.\n"
           },
           "secureConfigId": {
             "type": "string",

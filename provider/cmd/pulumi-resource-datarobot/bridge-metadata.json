@@ -5,7 +5,12 @@
                 "current": "datarobot:index/apiTokenCredential:ApiTokenCredential"
             },
             "datarobot_app_oauth": {
-                "current": "datarobot:index/appOauth:AppOauth"
+                "current": "datarobot:index/appOauth:AppOauth",
+                "fields": {
+                    "scopes": {
+                        "maxItemsOne": false
+                    }
+                }
             },
             "datarobot_application_source": {
                 "current": "datarobot:index/applicationSource:ApplicationSource",

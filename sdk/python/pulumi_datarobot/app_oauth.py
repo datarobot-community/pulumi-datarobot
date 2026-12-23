@@ -22,7 +22,8 @@ class AppOauthArgs:
                  client_id: pulumi.Input[_builtins.str],
                  client_secret: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a AppOauth resource.
 
@@ -30,12 +31,15 @@ class AppOauthArgs:
         :param pulumi.Input[_builtins.str] client_secret: OAuth client secret.
         :param pulumi.Input[_builtins.str] type: Type of the OAuth provider, e.g., 'google', 'box', etc.
         :param pulumi.Input[_builtins.str] name: Name of the OAuth provider.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
         """
         pulumi.set(__self__, "client_id", client_id)
         pulumi.set(__self__, "client_secret", client_secret)
         pulumi.set(__self__, "type", type)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
 
     @_builtins.property
     @pulumi.getter(name="clientId")
@@ -85,6 +89,18 @@ class AppOauthArgs:
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes", value)
+
 
 @pulumi.input_type
 class _AppOauthState:
@@ -93,6 +109,7 @@ class _AppOauthState:
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  org_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  secure_config_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
@@ -103,6 +120,7 @@ class _AppOauthState:
         :param pulumi.Input[_builtins.str] client_secret: OAuth client secret.
         :param pulumi.Input[_builtins.str] name: Name of the OAuth provider.
         :param pulumi.Input[_builtins.str] org_id: Organization ID associated with the OAuth provider.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
         :param pulumi.Input[_builtins.str] secure_config_id: Secure config ID for the OAuth provider.
         :param pulumi.Input[_builtins.str] status: Status of the OAuth provider.
         :param pulumi.Input[_builtins.str] type: Type of the OAuth provider, e.g., 'google', 'box', etc.
@@ -115,6 +133,8 @@ class _AppOauthState:
             pulumi.set(__self__, "name", name)
         if org_id is not None:
             pulumi.set(__self__, "org_id", org_id)
+        if scopes is not None:
+            pulumi.set(__self__, "scopes", scopes)
         if secure_config_id is not None:
             pulumi.set(__self__, "secure_config_id", secure_config_id)
         if status is not None:
@@ -171,6 +191,18 @@ class _AppOauthState:
         pulumi.set(self, "org_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+        """
+        return pulumi.get(self, "scopes")
+
+    @scopes.setter
+    def scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "scopes", value)
+
+    @_builtins.property
     @pulumi.getter(name="secureConfigId")
     def secure_config_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -216,10 +248,30 @@ class AppOauth(pulumi.CustomResource):
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Resource for managing OAuth providers in DataRobot. This resource allows you to create, read, update, and delete OAuth provider configurations.
+
+        ## Example Usage
+
+        <!--Start PulumiCodeChooser -->
+        ```python
+        import pulumi
+        import pulumi_datarobot as datarobot
+
+        example = datarobot.AppOauth("example",
+            name="An example OAuth app",
+            type="box",
+            client_id="example-client-id",
+            client_secret="example-client-secret",
+            scopes=[
+                "root_readonly",
+                "manage_webhook",
+            ])
+        ```
+        <!--End PulumiCodeChooser -->
 
 
         :param str resource_name: The name of the resource.
@@ -227,6 +279,7 @@ class AppOauth(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] client_id: OAuth client ID.
         :param pulumi.Input[_builtins.str] client_secret: OAuth client secret.
         :param pulumi.Input[_builtins.str] name: Name of the OAuth provider.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
         :param pulumi.Input[_builtins.str] type: Type of the OAuth provider, e.g., 'google', 'box', etc.
         """
         ...
@@ -237,6 +290,25 @@ class AppOauth(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Resource for managing OAuth providers in DataRobot. This resource allows you to create, read, update, and delete OAuth provider configurations.
+
+        ## Example Usage
+
+        <!--Start PulumiCodeChooser -->
+        ```python
+        import pulumi
+        import pulumi_datarobot as datarobot
+
+        example = datarobot.AppOauth("example",
+            name="An example OAuth app",
+            type="box",
+            client_id="example-client-id",
+            client_secret="example-client-secret",
+            scopes=[
+                "root_readonly",
+                "manage_webhook",
+            ])
+        ```
+        <!--End PulumiCodeChooser -->
 
 
         :param str resource_name: The name of the resource.
@@ -257,6 +329,7 @@ class AppOauth(pulumi.CustomResource):
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -274,6 +347,7 @@ class AppOauth(pulumi.CustomResource):
                 raise TypeError("Missing required property 'client_secret'")
             __props__.__dict__["client_secret"] = None if client_secret is None else pulumi.Output.secret(client_secret)
             __props__.__dict__["name"] = name
+            __props__.__dict__["scopes"] = scopes
             if type is None and not opts.urn:
                 raise TypeError("Missing required property 'type'")
             __props__.__dict__["type"] = type
@@ -296,6 +370,7 @@ class AppOauth(pulumi.CustomResource):
             client_secret: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             org_id: pulumi.Input[Optional[_builtins.str]] = None,
+            scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             secure_config_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             type: pulumi.Input[Optional[_builtins.str]] = None) -> 'AppOauth':
@@ -310,6 +385,7 @@ class AppOauth(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] client_secret: OAuth client secret.
         :param pulumi.Input[_builtins.str] name: Name of the OAuth provider.
         :param pulumi.Input[_builtins.str] org_id: Organization ID associated with the OAuth provider.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scopes: OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
         :param pulumi.Input[_builtins.str] secure_config_id: Secure config ID for the OAuth provider.
         :param pulumi.Input[_builtins.str] status: Status of the OAuth provider.
         :param pulumi.Input[_builtins.str] type: Type of the OAuth provider, e.g., 'google', 'box', etc.
@@ -322,6 +398,7 @@ class AppOauth(pulumi.CustomResource):
         __props__.__dict__["client_secret"] = client_secret
         __props__.__dict__["name"] = name
         __props__.__dict__["org_id"] = org_id
+        __props__.__dict__["scopes"] = scopes
         __props__.__dict__["secure_config_id"] = secure_config_id
         __props__.__dict__["status"] = status
         __props__.__dict__["type"] = type
@@ -358,6 +435,14 @@ class AppOauth(pulumi.CustomResource):
         Organization ID associated with the OAuth provider.
         """
         return pulumi.get(self, "org_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+        """
+        return pulumi.get(self, "scopes")
 
     @_builtins.property
     @pulumi.getter(name="secureConfigId")

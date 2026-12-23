@@ -12,6 +12,34 @@ namespace DataRobotPulumi.Datarobot
 {
     /// <summary>
     /// Resource for managing OAuth providers in DataRobot. This resource allows you to create, read, update, and delete OAuth provider configurations.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// &lt;!--Start PulumiCodeChooser --&gt;
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Datarobot = DataRobotPulumi.Datarobot;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Datarobot.AppOauth("example", new()
+    ///     {
+    ///         Name = "An example OAuth app",
+    ///         Type = "box",
+    ///         ClientId = "example-client-id",
+    ///         ClientSecret = "example-client-secret",
+    ///         Scopes = new[]
+    ///         {
+    ///             "root_readonly",
+    ///             "manage_webhook",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// &lt;!--End PulumiCodeChooser --&gt;
     /// </summary>
     [DatarobotResourceType("datarobot:index/appOauth:AppOauth")]
     public partial class AppOauth : global::Pulumi.CustomResource
@@ -39,6 +67,12 @@ namespace DataRobotPulumi.Datarobot
         /// </summary>
         [Output("orgId")]
         public Output<string> OrgId { get; private set; } = null!;
+
+        /// <summary>
+        /// OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+        /// </summary>
+        [Output("scopes")]
+        public Output<ImmutableArray<string>> Scopes { get; private set; } = null!;
 
         /// <summary>
         /// Secure config ID for the OAuth provider.
@@ -148,6 +182,18 @@ namespace DataRobotPulumi.Datarobot
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        [Input("scopes")]
+        private InputList<string>? _scopes;
+
+        /// <summary>
+        /// OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+        /// </summary>
+        public InputList<string> Scopes
+        {
+            get => _scopes ?? (_scopes = new InputList<string>());
+            set => _scopes = value;
+        }
+
         /// <summary>
         /// Type of the OAuth provider, e.g., 'google', 'box', etc.
         /// </summary>
@@ -205,6 +251,18 @@ namespace DataRobotPulumi.Datarobot
         /// </summary>
         [Input("orgId")]
         public Input<string>? OrgId { get; set; }
+
+        [Input("scopes")]
+        private InputList<string>? _scopes;
+
+        /// <summary>
+        /// OAuth scopes to request, in any order. They replace the default scopes of the provider type, so include every scope you need, such as 'offline_access' if the type requires it for refresh tokens. Removing this attribute, or setting it to an empty set, resets the provider to the defaults. If it was never set, scopes set outside Terraform are left as they are. After importing a provider with custom scopes, copy them into the configuration to keep them. Adding a scope requires users to authorize again. Setting or changing scopes may not be available in all DataRobot environments.
+        /// </summary>
+        public InputList<string> Scopes
+        {
+            get => _scopes ?? (_scopes = new InputList<string>());
+            set => _scopes = value;
+        }
 
         /// <summary>
         /// Secure config ID for the OAuth provider.
